@@ -65,7 +65,7 @@ function PrescriptionPolicySection() {
   const { copy, pick } = useLanguage()
 
   return (
-    <section className="border-t border-slate-100 bg-white py-12 sm:py-16">
+    <section className="border-t border-emerald-100 bg-gradient-to-b from-emerald-50/70 to-white py-14 sm:py-18">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal direction="left">
           <SectionHeading
@@ -78,16 +78,22 @@ function PrescriptionPolicySection() {
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {POLICIES.map((item, idx) => {
             const Icon = item.icon
+            const stepNum = String(idx + 1).padStart(2, '0')
             return (
               <Reveal
                 key={item.title.en}
                 direction={idx % 2 === 0 ? 'left' : 'right'}
                 delay={idx * 70}
               >
-                <div className="h-full border border-emerald-100 bg-emerald-50/35 p-5 shadow-md shadow-emerald-950/10 transition hover:shadow-xl">
-                  <span className="flex h-10 w-10 items-center justify-center bg-emerald-600 text-white shadow-sm">
-                    <Icon className="h-5 w-5" />
-                  </span>
+                <div className="h-full border border-slate-200 border-t-4 border-t-emerald-600 bg-white p-6 shadow-lg shadow-slate-900/5 transition hover:-translate-y-0.5 hover:shadow-xl">
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-10 w-10 items-center justify-center bg-emerald-600 text-white shadow-sm">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span className="text-xl font-extrabold text-emerald-200">
+                      {stepNum}
+                    </span>
+                  </div>
                   <h3 className="mt-4 text-sm font-bold text-slate-900">
                     {pick(item.title)}
                   </h3>

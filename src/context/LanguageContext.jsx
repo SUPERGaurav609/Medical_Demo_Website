@@ -9,7 +9,7 @@ export function LanguageProvider({ children }) {
   const [lang, setLangState] = useState(() => {
     try {
       const saved = window.localStorage.getItem('medcare_lang')
-      return saved === 'hi' || saved === 'hinglish' ? saved : 'en'
+      return saved === 'hi' ? 'hi' : 'en'
     } catch {
       return 'en'
     }

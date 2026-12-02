@@ -7,7 +7,6 @@ export const NAV_LINKS = [
 ]
 
 export const CARE_LINKS = [
-  { label: 'Book Appointment', to: '/appointments' },
-  { label: 'Medicine Stock List', to: '/pharmacy' },
+  { label: 'Medicine Stock List', to: '/pharmacy#stock-list' },
   { label: 'Contact & Directions', to: '/contact' },
 ]

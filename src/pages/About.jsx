@@ -17,7 +17,7 @@ function About() {
         title="Trusted Healthcare &"
         highlight="Compassionate Healing"
         description="Learn about our mission, vision, licensed pharmacy operations, experienced medical team, and commitment to transparent, accessible care."
-        image="/image.png"
+        image="/hero-store-about.jpg"
         imageAlt="Well-stocked licensed medical store and pharmacy shelves"
         imagePosition="object-center"
       />

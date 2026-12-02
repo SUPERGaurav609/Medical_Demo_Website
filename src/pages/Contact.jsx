@@ -15,7 +15,7 @@ function Contact() {
         title="Always Here When"
         highlight="You Need Care Most"
         description="Reach our medical center and licensed pharmacy for urgent inquiries, store timings, map directions, or prescription assistance."
-        image="/image%20copy%202.png"
+        image="/hero-store-contact.jpg"
         imageAlt="Organized medical store aisle with stocked medicines"
         imagePosition="object-center"
       />

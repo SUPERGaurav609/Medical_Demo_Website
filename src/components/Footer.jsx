@@ -13,8 +13,7 @@ function Footer() {
   const { copy } = useLanguage()
 
   const careItems = [
-    { label: copy.ui.bookAppointment, to: '/appointments' },
-    { label: copy.ui.stockListLink, to: '/pharmacy' },
+    { label: copy.ui.stockListLink, to: '/pharmacy#stock-list' },
     { label: copy.ui.contactDirectionsLink, to: '/contact' },
   ]
 
@@ -121,7 +120,7 @@ function Footer() {
               rel="noreferrer"
               className="font-semibold text-white underline decoration-emerald-400/70 underline-offset-4 transition hover:text-emerald-300"
             >
-              Digicoder.in
+              digicoders.in
             </a>
           </p>
           <p>Form 21: {STORE_INFO.drugLicenseForm21} • {copy.ui.weeklyUpdatedTag}</p>

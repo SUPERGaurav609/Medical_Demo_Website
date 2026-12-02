@@ -15,7 +15,7 @@ function Pharmacy() {
         title="Genuine Medicines &"
         highlight="Verified Pharmacy Care"
         description="Browse OTC, wellness, medical devices, and generic medicines with transparent MRP pricing, weekly updated stock, and registered pharmacist support."
-        image="/image%20copy.png"
+        image="/hero-store-pharmacy.jpg"
         imageAlt="Modern pharmacy counter and stocked medicine shelves"
         imagePosition="object-center"
       />

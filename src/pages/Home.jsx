@@ -6,14 +6,14 @@ import PriceAndStockTable from '../components/sections/PriceAndStockTable'
 import StoreInfoQrSection from '../components/sections/StoreInfoQrSection'
 
 /**
- * Home page combining Hero, Certificate, License & Pharmacist, Price & Stock List, Safety Pledges, and Store QR.
+ * Redesigned modern Home page alternating dark clinical slate-emerald bands and crisp light surfaces.
  */
 function Home() {
   return (
     <>
       <Hero />
       <HomeCertificateSection />
-      <LicenseAndPharmacist />
+      <LicenseAndPharmacist dark />
       <PriceAndStockTable />
       <PrescriptionPolicySection />
       <StoreInfoQrSection />

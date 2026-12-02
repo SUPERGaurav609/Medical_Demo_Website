@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { Clock, MapPin, Menu, Phone, X } from 'lucide-react'
+import { Clock, MapPin, Menu, ShieldCheck, X } from 'lucide-react'
 import { useLanguage } from '../context/useLanguage'
 import { STORE_INFO } from '../data/medicalData'
 import { NAV_LINKS } from '../data/navigation'
@@ -8,11 +8,10 @@ import { NAV_LINKS } from '../data/navigation'
 const LANG_OPTIONS = [
   { id: 'en', label: 'EN' },
   { id: 'hi', label: 'हिंदी' },
-  { id: 'hinglish', label: 'Hinglish' },
 ]
 
 /**
- * Fixed top medical website navigation bar with Hindi/Hinglish toggle.
+ * Fixed top medical website navigation bar with EN / Hindi toggle.
  */
 function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -48,16 +47,19 @@ function Navbar() {
       >
       {/* Top medical info strip */}
       <div className="bg-emerald-700 text-[11px] text-emerald-50 sm:text-xs">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-3 py-1.5 sm:px-8 sm:py-2 lg:px-12">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-1.5 sm:px-6 sm:py-2 lg:px-8">
           <div className="flex shrink-0 items-center gap-x-4">
-            <a
-              href={STORE_INFO.phoneHref}
+            <Link
+              to="/pharmacy"
               className="inline-flex items-center gap-1 font-semibold hover:text-white"
             >
-              <Phone className="h-3 w-3 shrink-0 text-emerald-200 sm:h-3.5 sm:w-3.5" />
-              <span className="hidden sm:inline">{copy.nav.emergency}:</span>
-              <span>{STORE_INFO.phoneDisplay}</span>
-            </a>
+              <ShieldCheck className="h-3 w-3 shrink-0 text-emerald-200 sm:h-3.5 sm:w-3.5" />
+              <span className="sm:hidden">DL:</span>
+              <span className="hidden sm:inline">
+                {copy.nav.drugLicenseLabel}:
+              </span>
+              <span>{STORE_INFO.drugLicenseForm20}</span>
+            </Link>
             <span className="hidden items-center gap-1.5 md:inline-flex">
               <Clock className="h-3.5 w-3.5 text-emerald-200" />
               {copy.nav.opdHours}
@@ -83,7 +85,7 @@ function Navbar() {
         aria-label="Primary Navigation"
         className="border-b border-emerald-100 shadow-md shadow-emerald-950/5"
       >
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-3 py-2 sm:px-8 sm:py-2.5 lg:px-12">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-3 py-2 sm:px-6 sm:py-2.5 lg:px-8">
           {/* Brand Logo */}
           <Link
             to="/"
@@ -154,7 +156,7 @@ function Navbar() {
             <div
               role="group"
               aria-label="Mobile Language Switcher"
-              className="notranslate mb-3 grid grid-cols-3 gap-1 rounded-xl border border-emerald-200 bg-emerald-50/70 p-1"
+              className="notranslate mb-3 grid grid-cols-2 gap-1 rounded-xl border border-emerald-200 bg-emerald-50/70 p-1"
             >
               {LANG_OPTIONS.map((opt) => (
                 <button

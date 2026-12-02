@@ -1,49 +1,52 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, MapPin, Pill, ShieldCheck } from 'lucide-react'
+import { ArrowRight, Clock, MapPin, Pill } from 'lucide-react'
 import { useLanguage } from '../context/useLanguage'
 import { STORE_INFO } from '../data/medicalData'
-import Reveal from './Reveal'
 
 /**
- * Home page hero section with uniform green height, View Stock & View Location CTAs, and smooth reveal.
+ * Redesigned modern Home hero section with architectural grid backdrop,
+ * deep clinical emerald-slate theme, and instant-loading right store showcase.
  */
 function Hero() {
   const { copy } = useLanguage()
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-emerald-700 via-emerald-800 to-emerald-950 text-white shadow-lg">
-      {/* Soft medical green decorative background glow */}
+    <section className="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-950 text-white shadow-xl">
+      {/* Modern subtle architectural grid overlay */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 h-96 w-96 bg-emerald-400/20 blur-3xl"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(16,185,129,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(16,185,129,0.08)_1px,transparent_1px)] bg-[size:36px_36px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 bg-emerald-500/15 blur-3xl"
+        className="pointer-events-none absolute -top-28 right-0 h-96 w-96 bg-emerald-500/15 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-28 -left-24 h-80 w-80 bg-teal-400/10 blur-3xl"
       />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-4 py-8 sm:gap-8 sm:px-6 sm:py-12 lg:min-h-[540px] lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-14">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:min-h-[540px] lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-16">
         {/* Left Copy */}
-        <Reveal direction="left" className="lg:col-span-7">
-          <div className="inline-flex items-center gap-2 border border-emerald-400/30 bg-emerald-900/50 px-3 py-1.5 text-[11px] font-semibold text-emerald-100 shadow-sm backdrop-blur-xs sm:px-3.5 sm:text-xs">
-            <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-300" />
-            <span>{copy.hero.homeBadge}</span>
-          </div>
+        <div className="lg:col-span-7">
+          <div className="mb-4 h-1 w-16 bg-gradient-to-r from-emerald-400 to-teal-300" />
 
-          <h1 className="mt-3.5 text-[1.75rem] leading-[1.16] font-extrabold tracking-tight text-white sm:mt-4 sm:text-4xl lg:text-5xl lg:leading-[1.12]">
+          <h1 className="text-[1.85rem] leading-[1.14] font-extrabold tracking-tight text-white sm:text-4xl lg:text-[3.25rem] lg:leading-[1.1]">
             {copy.hero.homeTitle}{' '}
-            <span className="text-emerald-200">{copy.hero.homeHighlight}</span>
+            <span className="bg-gradient-to-r from-emerald-300 to-teal-200 bg-clip-text text-transparent">
+              {copy.hero.homeHighlight}
+            </span>
           </h1>
 
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-emerald-100/90 sm:text-base lg:text-lg">
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-200/90 sm:text-base lg:text-lg">
             {copy.hero.homeDesc}
           </p>
 
           {/* Primary Actions: View Stock & View Location */}
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             <Link
               to="/pharmacy#stock-list"
-              className="inline-flex w-full items-center justify-center gap-2 bg-white px-6 py-3 text-sm font-semibold text-emerald-800 shadow-lg shadow-emerald-950/30 transition hover:bg-emerald-50 hover:shadow-xl sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 bg-emerald-500 px-7 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-950/40 transition hover:bg-emerald-400 sm:w-auto"
             >
               <Pill className="h-4 w-4" />
               {copy.hero.viewStock}
@@ -53,24 +56,46 @@ function Hero() {
               href={STORE_INFO.mapUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2 border border-emerald-300/40 bg-emerald-700/40 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-emerald-950/20 transition hover:bg-emerald-700/70 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 border border-emerald-400/40 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-xs transition hover:border-emerald-300 hover:bg-white/10 sm:w-auto"
             >
-              <MapPin className="h-4 w-4" />
+              <MapPin className="h-4 w-4 text-emerald-300" />
               {copy.hero.viewLocation}
             </a>
           </div>
-        </Reveal>
+        </div>
 
-        {/* Right HD Visual */}
-        <Reveal direction="right" delay={120} className="lg:col-span-5">
-          <div className="overflow-hidden border border-emerald-400/30 bg-emerald-900/40 p-2 shadow-2xl shadow-emerald-950/45">
-            <img
-              src="/image%20copy%203.png"
-              alt="Modern licensed retail pharmacy counter and medicine shelves"
-              className="aspect-[16/10] w-full object-cover sm:aspect-[16/9] lg:aspect-auto lg:h-[360px]"
-            />
+        {/* Right Modern Framed Store Visual + Info Strip */}
+        <div className="lg:col-span-5">
+          <div className="border border-emerald-400/25 bg-slate-900/60 p-2.5 shadow-2xl shadow-black/40 backdrop-blur-xs">
+            <div className="overflow-hidden">
+              <img
+                src="/hero-store-home.jpg"
+                alt="Modern licensed retail pharmacy counter and medicine shelves"
+                width={525}
+                height={380}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                className="aspect-[16/10] w-full object-cover sm:aspect-[16/9] lg:aspect-auto lg:h-[320px]"
+              />
+            </div>
+
+            <div className="mt-2.5 grid grid-cols-2 gap-2 border-t border-emerald-500/20 pt-2.5 text-[11px] text-emerald-100">
+              <div className="flex items-center gap-1.5 bg-emerald-950/70 px-3 py-2">
+                <Clock className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                <span className="truncate font-semibold">
+                  {copy.ui.pharmacyOpenLabel}
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5 bg-emerald-950/70 px-3 py-2">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                <span className="truncate font-semibold">
+                  Sector O, Aliganj
+                </span>
+              </div>
+            </div>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   )
