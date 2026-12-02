@@ -25,9 +25,10 @@ export function LanguageProvider({ children }) {
   }
 
   const copy = TRANSLATIONS[lang] || TRANSLATIONS.en
+  const pick = (entry) => entry?.[lang] ?? entry?.en ?? ''
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, copy }}>
+    <LanguageContext.Provider value={{ lang, setLang, copy, pick }}>
       {children}
     </LanguageContext.Provider>
   )

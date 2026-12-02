@@ -14,13 +14,19 @@ const STOCK_BADGES = {
 const CATEGORIES = ['All', 'OTC', 'Prescription', 'Wellness', 'Medical Devices', 'Generic']
 
 /**
- * Interactive "Price & stock list / दवा मूल्य और स्टॉक सूची" table with sharp borders, shadows, and reveal.
+ * Interactive "Price & stock list / दवा मूल्य और स्टॉक सूची" table supporting EN / HI / Hinglish.
  */
 function PriceAndStockTable({ showPtrPtc = false }) {
   const { copy } = useLanguage()
   const [query, setQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [showHospitalPrices, setShowHospitalPrices] = useState(showPtrPtc)
+
+  const stockLabels = {
+    'In stock': copy.ui.inStock,
+    'Low stock': copy.ui.lowStock,
+    'Out of stock': copy.ui.outOfStock,
+  }
 
   const filteredMedicines = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -45,7 +51,7 @@ function PriceAndStockTable({ showPtrPtc = false }) {
         <Reveal direction="left">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <SectionHeading
-              badge={`Weekly Updated • ${STORE_INFO.stockUpdatedOn}`}
+              badge={`${copy.ui.weeklyBadge} • ${STORE_INFO.stockUpdatedOn}`}
               title={copy.sections.stockTitle}
               hindiSubtitle="दवा मूल्य और स्टॉक सूची"
               subtitle={copy.sections.stockSub}
@@ -58,8 +64,8 @@ function PriceAndStockTable({ showPtrPtc = false }) {
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search medicine or salt..."
-                  aria-label="Search medicine or generic salt"
+                  placeholder={copy.ui.searchPlaceholder}
+                  aria-label={copy.ui.searchPlaceholder}
                   className="w-full border border-slate-200 bg-slate-50/70 py-2 pr-3 pl-9 text-sm text-slate-800 shadow-xs outline-none transition focus:border-emerald-500 focus:bg-white"
                 />
               </div>
@@ -73,7 +79,7 @@ function PriceAndStockTable({ showPtrPtc = false }) {
                     : 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
                 }`}
               >
-                {showHospitalPrices ? 'Hide PTR / Generic' : 'Show PTR / Generic'}
+                {showHospitalPrices ? copy.ui.hidePtr : copy.ui.showPtr}
               </button>
             </div>
           </div>
@@ -104,13 +110,17 @@ function PriceAndStockTable({ showPtrPtc = false }) {
               <table className="w-full min-w-[700px] text-left text-sm">
                 <thead className="border-b border-slate-200 bg-slate-50/90 text-xs font-semibold text-slate-500">
                   <tr>
-                    <th className="px-5 py-3.5">Medicine</th>
-                    <th className="px-4 py-3.5">Pack</th>
-                    {showHospitalPrices && <th className="px-4 py-3.5">PTR</th>}
-                    <th className="px-4 py-3.5">MRP</th>
-                    <th className="px-4 py-3.5">Our price</th>
-                    <th className="px-4 py-3.5">Stock</th>
-                    <th className="px-5 py-3.5 text-right">Action</th>
+                    <th className="px-5 py-3.5">{copy.ui.colMedicine}</th>
+                    <th className="px-4 py-3.5">{copy.ui.colPack}</th>
+                    {showHospitalPrices && (
+                      <th className="px-4 py-3.5">{copy.ui.colPtr}</th>
+                    )}
+                    <th className="px-4 py-3.5">{copy.ui.colMrp}</th>
+                    <th className="px-4 py-3.5">{copy.ui.colPrice}</th>
+                    <th className="px-4 py-3.5">{copy.ui.colStock}</th>
+                    <th className="px-5 py-3.5 text-right">
+                      {copy.ui.colAction}
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -160,7 +170,7 @@ function PriceAndStockTable({ showPtrPtc = false }) {
                           <span
                             className={`inline-flex border px-2.5 py-0.5 text-xs font-semibold ${badgeStyle}`}
                           >
-                            {med.stock}
+                            {stockLabels[med.stock] || med.stock}
                           </span>
                         </td>
                         <td className="px-5 py-3.5 text-right">
@@ -175,7 +185,7 @@ function PriceAndStockTable({ showPtrPtc = false }) {
                             }`}
                           >
                             <MessageCircle className="h-3.5 w-3.5" />
-                            {isOut ? 'Ask' : 'Order'}
+                            {isOut ? copy.ui.btnAsk : copy.ui.btnOrder}
                           </a>
                         </td>
                       </tr>
@@ -187,8 +197,7 @@ function PriceAndStockTable({ showPtrPtc = false }) {
                         colSpan={showHospitalPrices ? 7 : 6}
                         className="px-5 py-8 text-center text-sm text-slate-500"
                       >
-                        No matching medicines found. Please contact our pharmacist on{' '}
-                        {STORE_INFO.phoneDisplay}.
+                        {copy.ui.noMedFound} {STORE_INFO.phoneDisplay}.
                       </td>
                     </tr>
                   )}

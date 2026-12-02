@@ -6,7 +6,7 @@ import Reveal from '../Reveal'
 import SectionHeading from './SectionHeading'
 
 /**
- * Contact & Medicine Inquiry form paired with a sharp shadowed Map Directions card and left/right reveal.
+ * Contact & Medicine Inquiry form paired with Google Map embed in EN / HI / Hinglish.
  */
 function ContactFormAndMapSection() {
   const { copy } = useLanguage()
@@ -25,7 +25,7 @@ function ContactFormAndMapSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal direction="left">
           <SectionHeading
-            badge="Direct Inquiry & Map"
+            badge={copy.ui.inquiryBadge}
             title={copy.sections.contactTitle}
             subtitle={copy.sections.contactSub}
           />
@@ -38,10 +38,10 @@ function ContactFormAndMapSection() {
               <div className="h-full border border-emerald-200 bg-emerald-50 p-8 text-center shadow-lg shadow-emerald-950/10">
                 <CheckCircle2 className="mx-auto h-11 w-11 text-emerald-600" />
                 <h3 className="mt-3 text-lg font-bold text-slate-900">
-                  Message Sent Successfully
+                  {copy.ui.msgSentTitle}
                 </h3>
                 <p className="mt-1.5 text-sm text-slate-600">
-                  Thank you {name || 'for reaching out'}. Our pharmacist/care team will contact you on {phone || 'your phone'} shortly.
+                  {name || 'Patient'} ({phone || STORE_INFO.phoneDisplay})
                 </p>
                 <button
                   type="button"
@@ -53,7 +53,7 @@ function ContactFormAndMapSection() {
                   }}
                   className="mt-5 bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white shadow-md hover:bg-emerald-700"
                 >
-                  Send Another Inquiry
+                  {copy.ui.sendAnother}
                 </button>
               </div>
             ) : (
@@ -64,20 +64,20 @@ function ContactFormAndMapSection() {
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
                     <label className="block text-xs font-semibold text-slate-700">
-                      Your Name
+                      {copy.ui.yourName}
                     </label>
                     <input
                       required
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Full name"
+                      placeholder={copy.ui.namePlaceholder}
                       className="mt-1.5 w-full border border-slate-200 px-3.5 py-2.5 text-sm shadow-xs outline-none focus:border-emerald-500"
                     />
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-slate-700">
-                      Phone / WhatsApp Number
+                      {copy.ui.phoneLabel}
                     </label>
                     <input
                       required
@@ -91,14 +91,14 @@ function ContactFormAndMapSection() {
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-slate-700">
-                    Medicine Inquiry / Message
+                    {copy.ui.msgLabel}
                   </label>
                   <textarea
                     required
                     rows={4}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Ask about medicine availability, lab test timings, or doctor schedule..."
+                    placeholder={copy.ui.msgPlaceholder}
                     className="mt-1.5 w-full border border-slate-200 px-3.5 py-2.5 text-sm shadow-xs outline-none focus:border-emerald-500"
                   />
                 </div>
@@ -107,7 +107,7 @@ function ContactFormAndMapSection() {
                   className="inline-flex w-full items-center justify-center gap-2 bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-emerald-600/20 transition hover:bg-emerald-700 hover:shadow-lg sm:w-auto"
                 >
                   <Send className="h-4 w-4" />
-                  Send Inquiry
+                  {copy.ui.sendInquiry}
                 </button>
               </form>
             )}
@@ -121,27 +121,36 @@ function ContactFormAndMapSection() {
                   <MapPin className="h-5 w-5" />
                 </span>
                 <h3 className="mt-4 text-lg font-bold text-slate-900">
-                  Visit Our Store &amp; Medical Center
+                  {copy.ui.visitTitle}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
                   {STORE_INFO.premisesAddress}
                 </p>
                 <div className="mt-4 space-y-1.5 text-xs text-slate-600">
                   <p>
-                    <strong className="text-slate-800">OPD:</strong> {STORE_INFO.opdHours}
+                    <strong className="text-slate-800">
+                      {copy.ui.workingHoursLabel}
+                    </strong>{' '}
+                    {STORE_INFO.opdHours}
                   </p>
                   <p>
-                    <strong className="text-slate-800">Pharmacy:</strong> {STORE_INFO.pharmacyHours}
+                    <strong className="text-slate-800">
+                      {copy.ui.pharmacyLabel}
+                    </strong>{' '}
+                    {STORE_INFO.pharmacyHours}
                   </p>
                   <p>
-                    <strong className="text-slate-800">Helpline:</strong> {STORE_INFO.phoneDisplay}
+                    <strong className="text-slate-800">
+                      {copy.ui.helplineLabel}
+                    </strong>{' '}
+                    {STORE_INFO.phoneDisplay}
                   </p>
                 </div>
               </div>
 
               <div className="mt-4 overflow-hidden border border-emerald-200 bg-white shadow-sm">
                 <iframe
-                  title="MedCare+ Store Location Map - Sector O, Aliganj, Lucknow"
+                  title="Store Location Map - Sector O, Aliganj, Lucknow"
                   src={STORE_INFO.mapEmbedUrl}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
@@ -156,7 +165,7 @@ function ContactFormAndMapSection() {
                 className="mt-4 inline-flex w-full items-center justify-center gap-2 bg-emerald-700 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-emerald-950/20 transition hover:bg-emerald-800 hover:shadow-lg"
               >
                 <ExternalLink className="h-4 w-4" />
-                Open in Google Maps
+                {copy.ui.openMaps}
               </a>
             </div>
           </Reveal>

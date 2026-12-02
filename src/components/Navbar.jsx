@@ -12,7 +12,7 @@ const LANG_OPTIONS = [
 ]
 
 /**
- * Fixed top medical website navigation bar with Hindi/Hinglish toggle and Call Now CTA.
+ * Fixed top medical website navigation bar with Hindi/Hinglish toggle.
  */
 function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -47,17 +47,18 @@ function Navbar() {
         className="fixed inset-x-0 top-0 z-50 bg-white/95 backdrop-blur-md"
       >
       {/* Top medical info strip */}
-      <div className="bg-emerald-700 text-xs text-emerald-50">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-8 lg:px-12">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+      <div className="bg-emerald-700 text-[11px] text-emerald-50 sm:text-xs">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-3 py-1.5 sm:px-8 sm:py-2 lg:px-12">
+          <div className="flex shrink-0 items-center gap-x-4">
             <a
               href={STORE_INFO.phoneHref}
-              className="inline-flex items-center gap-1.5 font-semibold hover:text-white"
+              className="inline-flex items-center gap-1 font-semibold hover:text-white"
             >
-              <Phone className="h-3.5 w-3.5 text-emerald-200" />
-              {copy.nav.emergency}: {STORE_INFO.phoneDisplay}
+              <Phone className="h-3 w-3 shrink-0 text-emerald-200 sm:h-3.5 sm:w-3.5" />
+              <span className="hidden sm:inline">{copy.nav.emergency}:</span>
+              <span>{STORE_INFO.phoneDisplay}</span>
             </a>
-            <span className="hidden items-center gap-1.5 sm:inline-flex">
+            <span className="hidden items-center gap-1.5 md:inline-flex">
               <Clock className="h-3.5 w-3.5 text-emerald-200" />
               {copy.nav.opdHours}
             </span>
@@ -66,10 +67,11 @@ function Navbar() {
             href={STORE_INFO.mapUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 font-medium text-emerald-100 hover:text-white"
+            className="inline-flex min-w-0 items-center gap-1 font-medium text-emerald-100 hover:text-white"
           >
-            <MapPin className="h-3.5 w-3.5 shrink-0 text-emerald-200" />
-            <span className="truncate max-w-[260px] sm:max-w-none">
+            <MapPin className="h-3 w-3 shrink-0 text-emerald-200 sm:h-3.5 sm:w-3.5" />
+            <span className="truncate sm:hidden">Aliganj, Lucknow</span>
+            <span className="hidden truncate sm:inline">
               {STORE_INFO.premisesAddress}
             </span>
           </a>
@@ -81,7 +83,7 @@ function Navbar() {
         aria-label="Primary Navigation"
         className="border-b border-emerald-100 shadow-md shadow-emerald-950/5"
       >
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 py-2.5 sm:px-8 lg:px-12">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-3 py-2 sm:px-8 sm:py-2.5 lg:px-12">
           {/* Brand Logo */}
           <Link
             to="/"
@@ -91,7 +93,7 @@ function Navbar() {
             <img
               src="/logo.png"
               alt="Brand Logo"
-              className="h-11 w-auto object-contain sm:h-13"
+              className="h-10 w-auto object-contain sm:h-13"
             />
           </Link>
 
@@ -109,7 +111,7 @@ function Navbar() {
             ))}
           </div>
 
-          {/* Desktop Language Toggle + Call Now CTA */}
+          {/* Desktop Language Toggle */}
           <div className="hidden items-center gap-2.5 lg:flex">
             <div
               role="group"
@@ -131,14 +133,6 @@ function Navbar() {
                 </button>
               ))}
             </div>
-
-            <a
-              href="tel:+919140967607"
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-emerald-600/25 transition hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
-            >
-              <Phone className="h-4 w-4" />
-              {copy.nav.callNow}
-            </a>
           </div>
 
           {/* Mobile Toggle Button */}
@@ -155,7 +149,7 @@ function Navbar() {
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="border-t border-emerald-100 bg-white px-4 pt-3 pb-4 lg:hidden">
+          <div className="absolute inset-x-0 top-full border-t border-b border-emerald-100 bg-white px-4 pt-3 pb-4 shadow-xl shadow-emerald-950/15 lg:hidden">
             {/* Mobile Language Switcher */}
             <div
               role="group"
@@ -190,14 +184,6 @@ function Navbar() {
                   {copy.nav[item.key] || item.label}
                 </NavLink>
               ))}
-              <a
-                href="tel:+919140967607"
-                onClick={() => setMobileOpen(false)}
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700"
-              >
-                <Phone className="h-4 w-4" />
-                {copy.nav.callNow}
-              </a>
             </div>
           </div>
         )}

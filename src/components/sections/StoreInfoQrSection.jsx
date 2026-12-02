@@ -6,12 +6,12 @@ import Reveal from '../Reveal'
 import SectionHeading from './SectionHeading'
 
 /**
- * Store timings, Click-to-Call, WhatsApp, Map Directions, and Counter QR access with sharp shadows & reveal.
+ * Store timings, Click-to-Call, WhatsApp, Map Directions, and Counter QR access in EN / HI / Hinglish.
  */
 function StoreInfoQrSection() {
   const { copy } = useLanguage()
   const waHref = `https://wa.me/${STORE_INFO.whatsappNumber}?text=${encodeURIComponent(
-    'Hello MedCare+, I would like to inquire about medicine availability or OPD timings.',
+    'Hello, I would like to inquire about medicine availability or store timings.',
   )}`
 
   return (
@@ -19,7 +19,7 @@ function StoreInfoQrSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal direction="left">
           <SectionHeading
-            badge="Store Information & Counter QR"
+            badge={copy.ui.storeBadge}
             title={copy.sections.storeTitle}
             subtitle={copy.sections.storeSub}
           />
@@ -36,7 +36,7 @@ function StoreInfoQrSection() {
                   </span>
                   <div>
                     <h3 className="text-sm font-bold text-slate-900">
-                      Licensed Store Address
+                      {copy.ui.storeAddressTitle}
                     </h3>
                     <p className="mt-1 text-xs leading-relaxed text-slate-600">
                       {STORE_INFO.premisesAddress}
@@ -50,13 +50,13 @@ function StoreInfoQrSection() {
                   </span>
                   <div>
                     <h3 className="text-sm font-bold text-slate-900">
-                      Opening Timings
+                      {copy.ui.openingTimingsTitle}
                     </h3>
                     <p className="mt-1 text-xs text-slate-600">
-                      {STORE_INFO.opdHours}
+                      {copy.nav.opdHours}
                     </p>
                     <p className="mt-0.5 text-xs font-semibold text-emerald-700">
-                      Pharmacy: {STORE_INFO.pharmacyHours}
+                      {copy.ui.pharmacyOpenLabel}
                     </p>
                   </div>
                 </div>
@@ -69,7 +69,7 @@ function StoreInfoQrSection() {
                   className="inline-flex items-center gap-2 bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white shadow-md shadow-emerald-600/20 transition hover:bg-emerald-700 hover:shadow-lg sm:text-sm"
                 >
                   <Phone className="h-4 w-4" />
-                  Call {STORE_INFO.phoneDisplay}
+                  {copy.ui.callBtnPrefix} {STORE_INFO.phoneDisplay}
                 </a>
                 <a
                   href={waHref}
@@ -78,7 +78,7 @@ function StoreInfoQrSection() {
                   className="inline-flex items-center gap-2 border border-emerald-300 bg-emerald-50 px-5 py-2.5 text-xs font-semibold text-emerald-800 shadow-sm transition hover:bg-emerald-100 sm:text-sm"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  WhatsApp Order / Ask
+                  {copy.ui.whatsappBtn}
                 </a>
                 <a
                   href={STORE_INFO.mapUrl}
@@ -87,7 +87,7 @@ function StoreInfoQrSection() {
                   className="inline-flex items-center gap-2 border border-slate-200 bg-white px-5 py-2.5 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 sm:text-sm"
                 >
                   <ExternalLink className="h-4 w-4 text-emerald-600" />
-                  Google Map Directions
+                  {copy.ui.mapsBtn}
                 </a>
               </div>
             </div>
@@ -104,17 +104,16 @@ function StoreInfoQrSection() {
                 />
               </div>
               <h3 className="mt-3 text-sm font-bold text-slate-900">
-                Counter QR Compliance Access
+                {copy.ui.qrTitle}
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                Displayed at store counter for instant access to Drug License,
-                Pharmacist details &amp; weekly stock.
+                {copy.ui.qrDesc}
               </p>
               <Link
-                to="/pharmacy"
+                to="/pharmacy#stock-list"
                 className="mt-3 text-xs font-semibold text-emerald-700 hover:underline"
               >
-                Open Public Stock Portal →
+                {copy.ui.qrLink}
               </Link>
             </div>
           </Reveal>

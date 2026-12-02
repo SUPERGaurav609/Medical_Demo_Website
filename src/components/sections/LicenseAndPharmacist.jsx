@@ -5,7 +5,7 @@ import Reveal from '../Reveal'
 import SectionHeading from './SectionHeading'
 
 /**
- * Displays mandatory Retail Drug License (Form 20 & 21) and Registered Pharmacist with left/right scroll reveal.
+ * Displays mandatory Retail Drug License (Form 20 & 21) and Registered Pharmacist in EN / HI / Hinglish.
  */
 function LicenseAndPharmacist() {
   const { copy } = useLanguage()
@@ -15,7 +15,7 @@ function LicenseAndPharmacist() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal direction="left">
           <SectionHeading
-            badge="Mandatory Disclosure"
+            badge={copy.ui.licenseBadge}
             title={copy.sections.licenseTitle}
             subtitle={copy.sections.licenseSub}
           />
@@ -32,7 +32,7 @@ function LicenseAndPharmacist() {
                   </span>
                   <div>
                     <h3 className="text-lg font-bold text-slate-900">
-                      Retail Drug License Details
+                      {copy.ui.licenseCardTitle}
                     </h3>
                     <p className="text-xs font-medium text-emerald-700">
                       {STORE_INFO.fsdaZone}
@@ -41,14 +41,14 @@ function LicenseAndPharmacist() {
                 </div>
                 <span className="inline-flex items-center gap-1 bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800 shadow-xs">
                   <BadgeCheck className="h-3.5 w-3.5" />
-                  Active
+                  {copy.ui.activeStatus}
                 </span>
               </div>
 
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 <div className="border border-emerald-100 bg-white p-3.5 shadow-sm">
                   <p className="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">
-                    Form 20 (Retail General)
+                    {copy.ui.form20Label}
                   </p>
                   <p className="mt-1 text-sm font-bold text-emerald-800">
                     {STORE_INFO.drugLicenseForm20}
@@ -56,7 +56,7 @@ function LicenseAndPharmacist() {
                 </div>
                 <div className="border border-emerald-100 bg-white p-3.5 shadow-sm">
                   <p className="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">
-                    Form 21 (Schedule C &amp; C1)
+                    {copy.ui.form21Label}
                   </p>
                   <p className="mt-1 text-sm font-bold text-emerald-800">
                     {STORE_INFO.drugLicenseForm21}
@@ -68,14 +68,18 @@ function LicenseAndPharmacist() {
                 <div className="flex items-start gap-2.5">
                   <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                   <span>
-                    <strong className="text-slate-900">Licence Holder:</strong>{' '}
+                    <strong className="text-slate-900">
+                      {copy.ui.licenseHolderLabel}
+                    </strong>{' '}
                     {STORE_INFO.licenseHolder}
                   </span>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                   <span>
-                    <strong className="text-slate-900">Premises Address:</strong>{' '}
+                    <strong className="text-slate-900">
+                      {copy.ui.premisesLabel}
+                    </strong>{' '}
                     {STORE_INFO.premisesAddress}
                   </span>
                 </div>
@@ -94,7 +98,7 @@ function LicenseAndPharmacist() {
                   <div>
                     <span className="inline-flex items-center gap-1 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
                       <ShieldCheck className="h-3.5 w-3.5" />
-                      Appointed Registered Pharmacist
+                      {copy.ui.pharmacistBadge}
                     </span>
                     <h3 className="mt-1 text-lg font-bold text-slate-900">
                       {PHARMACIST_INFO.name}
@@ -109,7 +113,7 @@ function LicenseAndPharmacist() {
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 <div className="border border-slate-100 bg-slate-50/70 p-3.5 shadow-sm">
                   <p className="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">
-                    Registration Number
+                    {copy.ui.regNoLabel}
                   </p>
                   <p className="mt-1 text-sm font-bold text-emerald-800">
                     {PHARMACIST_INFO.registrationNo}
@@ -117,7 +121,7 @@ function LicenseAndPharmacist() {
                 </div>
                 <div className="border border-slate-100 bg-slate-50/70 p-3.5 shadow-sm">
                   <p className="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">
-                    State Council
+                    {copy.ui.councilLabel}
                   </p>
                   <p className="mt-1 text-sm font-semibold text-slate-800">
                     {PHARMACIST_INFO.council}

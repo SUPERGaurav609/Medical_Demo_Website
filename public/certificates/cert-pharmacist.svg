@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <defs>
+    <linearGradient id="hdrPh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#047857" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="#ffffff" />
+  <rect x="16" y="16" width="768" height="488" fill="#f8fafc" stroke="#047857" stroke-width="4" />
+  <rect x="26" y="26" width="748" height="468" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />
+
+  <!-- Header -->
+  <rect x="26" y="26" width="748" height="86" fill="url(#hdrPh)" />
+  <text x="400" y="58" text-anchor="middle" fill="#ecfdf5" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2">THE PHARMACY ACT, 1948 • SECTION 32</text>
+  <text x="400" y="88" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="23" font-weight="800" letter-spacing="1">REGISTERED PHARMACIST CERTIFICATE</text>
+
+  <!-- Subheader -->
+  <rect x="48" y="130" width="704" height="36" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1" />
+  <text x="64" y="153" fill="#065f46" font-family="Arial, sans-serif" font-size="13" font-weight="700">REGISTRATION NO: UPPC-48291</text>
+  <text x="736" y="153" text-anchor="end" fill="#047857" font-family="Arial, sans-serif" font-size="13" font-weight="700">U.P. PHARMACY COUNCIL</text>
+
+  <!-- Avatar Box -->
+  <rect x="54" y="190" width="110" height="126" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+  <circle cx="109" cy="236" r="24" fill="#065f46" />
+  <path d="M74 298 C74 274 144 274 144 298" fill="#065f46" />
+  <text x="109" y="335" text-anchor="middle" fill="#065f46" font-family="Arial, sans-serif" font-size="11" font-weight="700">B.PHARM</text>
+
+  <!-- Details -->
+  <text x="188" y="204" fill="#64748b" font-family="Arial, sans-serif" font-size="12" font-weight="700">REGISTERED PHARMACIST NAME</text>
+  <text x="188" y="228" fill="#0f172a" font-family="Arial, sans-serif" font-size="20" font-weight="800">R. K. SHARMA</text>
+
+  <text x="188" y="264" fill="#64748b" font-family="Arial, sans-serif" font-size="12" font-weight="700">QUALIFICATION &amp; COUNCIL</text>
+  <text x="188" y="284" fill="#0f172a" font-family="Arial, sans-serif" font-size="14" font-weight="700">Bachelor of Pharmacy (B.Pharm) • Uttar Pradesh Pharmacy Council</text>
+
+  <text x="188" y="320" fill="#64748b" font-family="Arial, sans-serif" font-size="12" font-weight="700">APPOINTED RETAIL PHARMACY</text>
+  <text x="188" y="340" fill="#334155" font-family="Arial, sans-serif" font-size="13">2nd Floor, B-36, Sector O, Aliganj, Lucknow, Uttar Pradesh 226021</text>
+
+  <text x="54" y="392" fill="#334155" font-family="Arial, sans-serif" font-size="13">Entered on the Register of Pharmacists maintained by Uttar Pradesh Pharmacy Council under PCI norms.</text>
+
+  <!-- Seal -->
+  <circle cx="678" cy="340" r="54" fill="#10b981" opacity="0.14" stroke="#059669" stroke-width="3" />
+  <text x="678" y="336" text-anchor="middle" fill="#065f46" font-family="Arial, sans-serif" font-size="12" font-weight="800">UPPC</text>
+  <text x="678" y="354" text-anchor="middle" fill="#047857" font-family="Arial, sans-serif" font-size="11" font-weight="700">REGISTERED</text>
+
+  <!-- Footer -->
+  <line x1="54" y1="436" x2="746" y2="436" stroke="#cbd5e1" stroke-width="1" />
+  <text x="54" y="464" fill="#475569" font-family="Arial, sans-serif" font-size="12" font-weight="600">Renewed: 2026 Cycle</text>
+  <text x="746" y="464" text-anchor="end" fill="#065f46" font-family="Arial, sans-serif" font-size="12" font-weight="700">11+ Years Dispensing Experience</text>
+</svg>

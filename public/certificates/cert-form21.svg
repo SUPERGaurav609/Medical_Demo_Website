@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <defs>
+    <linearGradient id="hdr21" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#064e3b" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <linearGradient id="seal21" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#064e3b" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="#ffffff" />
+  <rect x="16" y="16" width="768" height="488" fill="#f8fafc" stroke="#064e3b" stroke-width="4" />
+  <rect x="26" y="26" width="748" height="468" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />
+
+  <!-- Header -->
+  <rect x="26" y="26" width="748" height="86" fill="url(#hdr21)" />
+  <text x="400" y="58" text-anchor="middle" fill="#d1fae5" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2">DRUGS AND COSMETICS RULES, 1945 • RULE 61(2)</text>
+  <text x="400" y="88" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="1">FORM 21 — SCHEDULE C &amp; C(1) LICENSE</text>
+
+  <!-- Subheader bar -->
+  <rect x="48" y="130" width="704" height="36" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1" />
+  <text x="64" y="153" fill="#065f46" font-family="Arial, sans-serif" font-size="13" font-weight="700">LICENSE NO: UP-LKO/21/2026/004822</text>
+  <text x="736" y="153" text-anchor="end" fill="#047857" font-family="Arial, sans-serif" font-size="13" font-weight="700">COLD-CHAIN: 2°C – 8°C VERIFIED</text>
+
+  <!-- Body Details -->
+  <text x="54" y="198" fill="#64748b" font-family="Arial, sans-serif" font-size="12" font-weight="700">LICENSING AUTHORITY</text>
+  <text x="54" y="218" fill="#0f172a" font-family="Arial, sans-serif" font-size="15" font-weight="700">Food Safety &amp; Drug Administration (UP FSDA), Lucknow Division</text>
+
+  <text x="54" y="252" fill="#64748b" font-family="Arial, sans-serif" font-size="12" font-weight="700">LICENSED PHARMACY &amp; PREMISES</text>
+  <text x="54" y="272" fill="#0f172a" font-family="Arial, sans-serif" font-size="15" font-weight="700">MedCare Health &amp; Retail Pharmacy Pvt. Ltd. (Whist &amp; Medial)</text>
+  <text x="54" y="293" fill="#334155" font-family="Arial, sans-serif" font-size="13">2nd Floor, B-36, Sector O, Aliganj, Lucknow, Uttar Pradesh 226021</text>
+
+  <text x="54" y="330" fill="#64748b" font-family="Arial, sans-serif" font-size="12" font-weight="700">QUALIFIED PERSON-IN-CHARGE</text>
+  <text x="54" y="350" fill="#065f46" font-family="Arial, sans-serif" font-size="15" font-weight="700">R. K. Sharma (B.Pharm) • Reg. No: UPPC-48291</text>
+
+  <text x="54" y="384" fill="#64748b" font-family="Arial, sans-serif" font-size="12" font-weight="700">AUTHORIZED CATEGORY</text>
+  <text x="54" y="404" fill="#334155" font-family="Arial, sans-serif" font-size="13">Biologicals, Vaccines, Insulin, Sera &amp; Schedule C / C(1) Drugs</text>
+
+  <!-- Seal -->
+  <circle cx="678" cy="340" r="56" fill="url(#seal21)" opacity="0.14" stroke="#047857" stroke-width="3" />
+  <circle cx="678" cy="340" r="44" fill="none" stroke="#047857" stroke-width="1.5" stroke-dasharray="4 3" />
+  <text x="678" y="335" text-anchor="middle" fill="#064e3b" font-family="Arial, sans-serif" font-size="12" font-weight="800">COLD CHAIN</text>
+  <text x="678" y="352" text-anchor="middle" fill="#047857" font-family="Arial, sans-serif" font-size="11" font-weight="700">FORM 21</text>
+  <text x="678" y="366" text-anchor="middle" fill="#059669" font-family="Arial, sans-serif" font-size="10" font-weight="700">APPROVED</text>
+
+  <!-- Footer -->
+  <line x1="54" y1="436" x2="746" y2="436" stroke="#cbd5e1" stroke-width="1" />
+  <text x="54" y="464" fill="#475569" font-family="Arial, sans-serif" font-size="12" font-weight="600">Issued: 15 October 2026</text>
+  <text x="746" y="464" text-anchor="end" fill="#065f46" font-family="Arial, sans-serif" font-size="12" font-weight="700">Temperature-Logged Storage Active</text>
+</svg>
