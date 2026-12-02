@@ -80,14 +80,14 @@ function Hero() {
               />
             </div>
 
-            <div className="mt-2.5 grid grid-cols-2 gap-2 border-t border-emerald-500/20 pt-2.5 text-[11px] text-emerald-100">
-              <div className="flex items-center gap-1.5 bg-emerald-950/70 px-3 py-2">
+            <div className="mt-2.5 grid grid-cols-1 gap-2 border-t border-emerald-500/20 pt-2.5 text-[11px] text-emerald-100 sm:grid-cols-12">
+              <div className="flex items-center gap-1.5 bg-emerald-950/70 px-3 py-2 sm:col-span-8">
                 <Clock className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
-                <span className="truncate font-semibold">
+                <span className="font-semibold">
                   {copy.ui.pharmacyOpenLabel}
                 </span>
               </div>
-              <div className="flex items-center gap-1.5 bg-emerald-950/70 px-3 py-2">
+              <div className="flex items-center gap-1.5 bg-emerald-950/70 px-3 py-2 sm:col-span-4">
                 <MapPin className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
                 <span className="truncate font-semibold">
                   Sector O, Aliganj

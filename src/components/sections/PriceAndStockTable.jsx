@@ -239,7 +239,6 @@ function PriceAndStockTable({ showPtrPtc = false }) {
                     <th className="px-4 py-4">{copy.ui.colPtr}</th>
                   )}
                   <th className="px-4 py-4">{copy.ui.colMrp}</th>
-                  <th className="px-4 py-4">{copy.ui.colPrice}</th>
                   <th className="px-5 py-4 text-right">{copy.ui.colStock}</th>
                 </tr>
               </thead>
@@ -247,10 +246,6 @@ function PriceAndStockTable({ showPtrPtc = false }) {
                 {filteredMedicines.map((med) => {
                   const style =
                     STOCK_STYLE[med.stock] || STOCK_STYLE['In stock']
-                  const hasDiscount = med.ourPrice < med.mrp
-                  const discountPct = hasDiscount
-                    ? Math.round(((med.mrp - med.ourPrice) / med.mrp) * 100)
-                    : 0
 
                   return (
                     <tr
@@ -301,23 +296,8 @@ function PriceAndStockTable({ showPtrPtc = false }) {
                         </td>
                       )}
 
-                      <td className="px-4 py-4 text-sm text-slate-500 tabular-nums">
-                        <span className={hasDiscount ? 'line-through' : ''}>
-                          ₹{med.mrp.toFixed(2)}
-                        </span>
-                      </td>
-
-                      <td className="px-4 py-4 tabular-nums">
-                        <div className="flex items-center gap-2">
-                          <span className="text-base font-extrabold text-slate-900">
-                            ₹{med.ourPrice.toFixed(2)}
-                          </span>
-                          {discountPct > 0 && (
-                            <span className="bg-emerald-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
-                              {discountPct}% OFF
-                            </span>
-                          )}
-                        </div>
+                      <td className="px-4 py-4 text-base font-extrabold text-slate-900 tabular-nums">
+                        ₹{med.mrp.toFixed(2)}
                       </td>
 
                       <td className="px-5 py-4 text-right">
@@ -334,7 +314,7 @@ function PriceAndStockTable({ showPtrPtc = false }) {
                 {filteredMedicines.length === 0 && (
                   <tr>
                     <td
-                      colSpan={showHospitalPrices ? 7 : 6}
+                      colSpan={showHospitalPrices ? 6 : 5}
                       className="px-5 py-10 text-center text-sm text-slate-500"
                     >
                       {copy.ui.noMedFound} {STORE_INFO.phoneDisplay}.
@@ -349,7 +329,6 @@ function PriceAndStockTable({ showPtrPtc = false }) {
           <div className="mt-5 grid gap-3 md:hidden">
             {filteredMedicines.map((med) => {
               const style = STOCK_STYLE[med.stock] || STOCK_STYLE['In stock']
-              const hasDiscount = med.ourPrice < med.mrp
               return (
                 <div
                   key={med.name}
@@ -390,19 +369,14 @@ function PriceAndStockTable({ showPtrPtc = false }) {
                   </div>
 
                   <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5">
-                    <div className="flex items-baseline gap-2 tabular-nums">
+                    <div className="tabular-nums">
                       <span className="text-base font-extrabold text-slate-900">
-                        ₹{med.ourPrice.toFixed(2)}
+                        {copy.ui.colMrp}: ₹{med.mrp.toFixed(2)}
                       </span>
-                      {hasDiscount && (
-                        <span className="text-xs text-slate-400 line-through">
-                          MRP ₹{med.mrp.toFixed(2)}
-                        </span>
-                      )}
                     </div>
                     <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700">
                       <CheckCircle2 className="h-3.5 w-3.5" />
-                      Within MRP
+                      MRP Verified
                     </span>
                   </div>
                 </div>

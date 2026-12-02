@@ -14,8 +14,8 @@ export const STORE_INFO = {
   phoneHref: 'tel:+919140967607',
   whatsappNumber: '919140967607',
   email: 'care@medcareplus.com',
-  opdHours: 'Mon - Sat: 8:00 AM - 9:00 PM',
-  pharmacyHours: 'Open 24/7 (All Days)',
+  opdHours: 'Mon - Sat, 8:00 AM - 9:00 PM',
+  pharmacyHours: 'Mon - Sat, 8:00 AM - 9:00 PM',
   stockUpdatedOn: '2 December 2026 (Weekly Updated)',
   mapUrl:
     'https://www.google.com/maps/search/?api=1&query=2nd+Floor%2C+B-36%2C+Sector+O%2C+Aliganj%2C+Lucknow%2C+Uttar+Pradesh+226021',
