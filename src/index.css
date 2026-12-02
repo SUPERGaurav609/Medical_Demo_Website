@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Roboto Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-full: 0px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #1e293b;
+    font-family: 'Roboto Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+@keyframes loaderBeam {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+@keyframes loaderTopProgress {
+  0% {
+    width: 0%;
+  }
+  65% {
+    width: 82%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+@keyframes loaderLogoIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-loader-beam {
+  animation: loaderBeam 0.85s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-loader-top {
+  animation: loaderTopProgress 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-loader-logo {
+  animation: loaderLogoIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
