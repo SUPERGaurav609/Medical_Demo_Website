@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { Clock, Menu, Phone, X } from 'lucide-react'
+import { Clock, MapPin, Menu, Phone, X } from 'lucide-react'
 import { useLanguage } from '../context/useLanguage'
+import { STORE_INFO } from '../data/medicalData'
 import { NAV_LINKS } from '../data/navigation'
 
 const LANG_OPTIONS = [
@@ -50,20 +51,28 @@ function Navbar() {
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-8 lg:px-12">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <a
-              href="tel:+919140967607"
-              className="inline-flex items-center gap-1.5 font-medium hover:text-white"
+              href={STORE_INFO.phoneHref}
+              className="inline-flex items-center gap-1.5 font-semibold hover:text-white"
             >
               <Phone className="h-3.5 w-3.5 text-emerald-200" />
-              {copy.nav.emergency}: +91 9140967607
+              {copy.nav.emergency}: {STORE_INFO.phoneDisplay}
             </a>
             <span className="hidden items-center gap-1.5 sm:inline-flex">
               <Clock className="h-3.5 w-3.5 text-emerald-200" />
               {copy.nav.opdHours}
             </span>
           </div>
-          <span className="hidden font-medium text-emerald-100 md:inline">
-            {copy.nav.tagline}
-          </span>
+          <a
+            href={STORE_INFO.mapUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 font-medium text-emerald-100 hover:text-white"
+          >
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-emerald-200" />
+            <span className="truncate max-w-[260px] sm:max-w-none">
+              {STORE_INFO.premisesAddress}
+            </span>
+          </a>
         </div>
       </div>
 

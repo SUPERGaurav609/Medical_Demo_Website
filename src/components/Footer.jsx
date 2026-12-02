@@ -84,7 +84,14 @@ function Footer() {
             <ul className="mt-4 space-y-3 text-sm text-emerald-200/85">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                <span>{STORE_INFO.premisesAddress}</span>
+                <a
+                  href={STORE_INFO.mapUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-white"
+                >
+                  {STORE_INFO.premisesAddress}
+                </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-emerald-400" />
