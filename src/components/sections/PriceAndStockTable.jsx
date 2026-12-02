@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { MessageCircle, Search } from 'lucide-react'
+import { Search } from 'lucide-react'
 import { useLanguage } from '../../context/useLanguage'
 import { MEDICINE_STOCK, STORE_INFO } from '../../data/medicalData'
 import Reveal from '../Reveal'
@@ -117,20 +117,13 @@ function PriceAndStockTable({ showPtrPtc = false }) {
                     )}
                     <th className="px-4 py-3.5">{copy.ui.colMrp}</th>
                     <th className="px-4 py-3.5">{copy.ui.colPrice}</th>
-                    <th className="px-4 py-3.5">{copy.ui.colStock}</th>
-                    <th className="px-5 py-3.5 text-right">
-                      {copy.ui.colAction}
-                    </th>
+                    <th className="px-5 py-3.5">{copy.ui.colStock}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {filteredMedicines.map((med) => {
-                    const isOut = med.stock === 'Out of stock'
                     const badgeStyle =
                       STOCK_BADGES[med.stock] || STOCK_BADGES['In stock']
-                    const waText = encodeURIComponent(
-                      `Hello MedCare+, I would like to ${isOut ? 'ask availability for' : 'order'} ${med.name} (${med.pack}).`,
-                    )
                     return (
                       <tr
                         key={med.name}
@@ -166,27 +159,12 @@ function PriceAndStockTable({ showPtrPtc = false }) {
                         <td className="px-4 py-3.5 text-sm font-bold text-slate-900">
                           ₹{med.ourPrice.toFixed(2)}
                         </td>
-                        <td className="px-4 py-3.5">
+                        <td className="px-5 py-3.5">
                           <span
                             className={`inline-flex border px-2.5 py-0.5 text-xs font-semibold ${badgeStyle}`}
                           >
                             {stockLabels[med.stock] || med.stock}
                           </span>
-                        </td>
-                        <td className="px-5 py-3.5 text-right">
-                          <a
-                            href={`https://wa.me/${STORE_INFO.whatsappNumber}?text=${waText}`}
-                            target="_blank"
-                            rel="noreferrer"
-                            className={`inline-flex items-center gap-1.5 border px-3.5 py-1 text-xs font-semibold shadow-xs transition ${
-                              isOut
-                                ? 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
-                                : 'border-emerald-300 bg-white text-emerald-700 hover:bg-emerald-50'
-                            }`}
-                          >
-                            <MessageCircle className="h-3.5 w-3.5" />
-                            {isOut ? copy.ui.btnAsk : copy.ui.btnOrder}
-                          </a>
                         </td>
                       </tr>
                     )
@@ -194,7 +172,7 @@ function PriceAndStockTable({ showPtrPtc = false }) {
                   {filteredMedicines.length === 0 && (
                     <tr>
                       <td
-                        colSpan={showHospitalPrices ? 7 : 6}
+                        colSpan={showHospitalPrices ? 6 : 5}
                         className="px-5 py-8 text-center text-sm text-slate-500"
                       >
                         {copy.ui.noMedFound} {STORE_INFO.phoneDisplay}.
